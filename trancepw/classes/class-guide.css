@@ -7,3 +7,80 @@
 .hero:has(>.art[src*="/tideborn."]){--logo-tone:grayscale(1) sepia(1) saturate(2.8) hue-rotate(145deg) brightness(1.16)}
 .hero:has(>.art[src*="/earthguard."]){--logo-tone:grayscale(1) sepia(1) saturate(2.35) hue-rotate(78deg) brightness(1.1)}
 .hero:has(>.art[src*="/nightshade."]){--logo-tone:grayscale(1) sepia(1) saturate(2.6) hue-rotate(212deg) brightness(1.15)}
+
+/* Smooth same-origin class-guide navigation; standard links remain the fallback. */
+@view-transition { navigation: auto; }
+.hero { view-transition-name: class-guide-artwork; }
+.hero .logo { view-transition-name: class-guide-logo; }
+.hero-copy { view-transition-name: class-guide-copy; }
+::view-transition-group(*) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(.22,.75,.25,1);
+}
+::view-transition-old(class-guide-copy),
+::view-transition-new(class-guide-copy) {
+  animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: 0s !important; }
+}
+
+/* Subtle cinematic motion, without altering the resting layout. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(class-guide-artwork) {
+    animation: guide-art-out 300ms ease both;
+  }
+  ::view-transition-new(class-guide-artwork) {
+    animation: guide-art-in 340ms cubic-bezier(.22,.75,.25,1) both;
+  }
+  ::view-transition-group(class-guide-copy) {
+    animation-duration: 340ms;
+  }
+  ::view-transition-old(class-guide-copy) {
+    animation: guide-copy-out 145ms ease both;
+  }
+  ::view-transition-new(class-guide-copy) {
+    animation: guide-copy-in 285ms cubic-bezier(.22,.75,.25,1) 55ms both;
+  }
+  ::view-transition-new(class-guide-logo) {
+    animation: guide-logo-in 340ms ease-out both;
+  }
+  .classes-nav a.selected {
+    animation: guide-selected-glow 550ms ease-out both;
+  }
+  .build-grid {
+    animation: guide-build-in 340ms cubic-bezier(.22,.75,.25,1) both;
+  }
+}
+@keyframes guide-art-out {
+  from { opacity:1; transform:scale(1); }
+  to { opacity:0; transform:scale(1.012); }
+}
+@keyframes guide-art-in {
+  from { opacity:0; transform:scale(1.016); }
+  to { opacity:1; transform:scale(1); }
+}
+@keyframes guide-copy-out {
+  from { opacity:1; transform:translateY(0); }
+  to { opacity:0; transform:translateY(5px); }
+}
+@keyframes guide-copy-in {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes guide-logo-in {
+  0% { opacity:0; filter:brightness(1); }
+  55% { opacity:1; filter:brightness(1.24); }
+  100% { opacity:1; filter:brightness(1); }
+}
+@keyframes guide-selected-glow {
+  0% { box-shadow:0 0 20px 2px color-mix(in srgb,var(--accent) 42%,transparent); }
+  100% { box-shadow:0 0 16px color-mix(in srgb,var(--accent) 18%,transparent); }
+}
+@keyframes guide-build-in {
+  from { transform:translateY(5px); opacity:.8; }
+  to { transform:translateY(0); opacity:1; }
+}
