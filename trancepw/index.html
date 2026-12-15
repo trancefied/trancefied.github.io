@@ -11,7 +11,91 @@ html{scroll-behavior:smooth} .home-hero{position:relative;isolation:isolate;min-
 .scene[data-race="3"]{--logo-tone:grayscale(1) sepia(1) saturate(2.8) hue-rotate(145deg) brightness(1.16)}
 .scene[data-race="4"]{--logo-tone:grayscale(1) sepia(1) saturate(2.35) hue-rotate(78deg) brightness(1.1)}
 .scene[data-race="5"]{--logo-tone:grayscale(1) sepia(1) saturate(2.6) hue-rotate(212deg) brightness(1.15)}
-.build-guide-link{display:inline-flex;align-items:center;text-decoration:none;margin-top:18px;padding:9px 17px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 13%,#13141d);color:#ffe5b5;font:bold 17px Georgia;transition:.2s}.build-guide-link:hover{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 32%,transparent);color:white}.build-guide-link:focus-visible{outline:2px solid white;outline-offset:3px}</style></head><body><div class="home-hero"><div class="home-nav"><a class="home-brand" href="https://trancegames.com/">✧ &nbsp;Trance Games</a><div><a href="https://trancepw.trancegames.com/">User Panel</a><a href="https://discord.com/channels/1332066733317554248/1332067249447768255">Patch Notes</a><a href="https://discord.gg/pqJwt33kKF">Discord</a><a class="nav-download" href="https://downloads.trancegames.com/TrancePW.zip">↓ Download</a></div></div><div class="home-content"><img class="home-logo" src="assets/trancepw-v11/TrancePW-logo.webp" alt="TrancePW"><div class="live"><i></i>Live • TrancePW</div><div class="home-copy">
+.build-guide-link{display:inline-flex;align-items:center;text-decoration:none;margin-top:18px;padding:9px 17px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 13%,#13141d);color:#ffe5b5;font:bold 17px Georgia;transition:.2s}.build-guide-link:hover{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 32%,transparent);color:white}.build-guide-link:focus-visible{outline:2px solid white;outline-offset:3px}
+/* Mobile-only refinement: full-width artwork, balanced navigation and action buttons. */
+@media (max-width:850px) {
+  .home-hero {
+    min-height:0; padding:10px 12px 30px; gap:14px;
+    background:#08090e; 
+  }
+  .home-hero:before { background:none; }
+  .home-nav {
+    width:min(100%,650px); align-items:center; gap:10px; padding:12px;
+    border-radius:16px;
+  }
+  .home-brand { font-size:21px; text-align:center; }
+  .home-nav>div {
+    width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;
+  }
+  .home-nav>div a {
+    min-width:0; min-height:40px; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:7px 5px; font-size:13px; white-space:normal;
+  }
+  .home-content {
+    display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto;
+    width:min(100%,650px); gap:0; padding:0; margin:0;
+  }
+  .home-content:before {
+    content:""; display:block; grid-area:1/1; aspect-ratio:1672/941; min-width:0;
+    border-radius:12px 12px 0 0;
+    background:linear-gradient(0deg,#08090e 0%,transparent 35%),
+      linear-gradient(90deg,transparent 27%,#07101e88 42%,#07101e88 58%,transparent 73%),
+      url('assets/trancepw-v11/BG-FHD.webp') center/cover no-repeat;
+  }
+  .home-logo {
+    grid-area:1/1; align-self:center; justify-self:center; z-index:1;
+    width:clamp(100px,31vw,180px); max-width:37%; height:auto;
+    margin:0 0 25px; transform:none;
+  }
+  .home-content>.live {
+    grid-area:1/1; align-self:end; justify-self:center; z-index:1;
+    margin-bottom:7px; font-size:13px; padding:4px 14px;
+  }
+  .home-copy {
+    grid-area:2/1; width:100%; margin:12px auto 0;
+    padding:0 5px; font-size:15px; line-height:1.62;
+  }
+  .home-copy p { margin-bottom:13px; }
+  .home-copy p:nth-child(3) { font-size:13px; line-height:1.55; }
+  .home-copy p:last-child { font-size:21px; }
+  .home-actions {
+    grid-area:3/1; width:100%; display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:16px;
+  }
+  .home-btn {
+    width:100%; min-width:0; min-height:46px; display:flex;
+    align-items:center; justify-content:center; text-align:center;
+    padding:8px 6px; font-size:14px;
+  }
+  main { padding:20px 12px 26px; }
+  #races { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .race span { font-size:clamp(11px,3.2vw,16px); bottom:5px; }
+  .scene {
+    aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto; overflow:hidden;
+  }
+  .scene>img#art {
+    grid-area:1/1; width:100%; height:auto; aspect-ratio:1672/941; object-fit:contain;
+  }
+  .scene .shade, .scene:after { bottom:auto; aspect-ratio:1672/941; }
+  .scene img.scene-logo {
+    top:0; bottom:auto; margin-top:39%; transform:translate(-50%,-50%);
+    width:clamp(46px,12vw,86px);
+  }
+  .race-title { min-width:0; width:max-content; max-width:90%; top:5px; }
+  .race-title h2 { font-size:clamp(18px,5vw,26px); }
+  .class-choices {
+    position:relative; grid-area:2/1; bottom:auto; left:auto; right:auto;
+    padding:8px; gap:8px; background:#0c0d15;
+  }
+  .class-choice {
+    min-width:0; min-height:42px; font-size:clamp(12px,3.6vw,18px); padding:8px 10px;
+    clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+  }
+  .info { padding:20px 16px; gap:18px; }
+  .build-guide-link { width:100%; justify-content:center; text-align:center; }
+}
+</style></head><body><div class="home-hero"><div class="home-nav"><a class="home-brand" href="https://trancegames.com/">✧ &nbsp;Trance Games</a><div><a href="https://trancepw.trancegames.com/">User Panel</a><a href="https://discord.com/channels/1332066733317554248/1332067249447768255">Patch Notes</a><a href="https://discord.gg/pqJwt33kKF">Discord</a><a class="nav-download" href="https://downloads.trancegames.com/TrancePW.zip">↓ Download</a></div></div><div class="home-content"><img class="home-logo" src="assets/trancepw-v11/TrancePW-logo.webp" alt="TrancePW"><div class="live"><i></i>Live • TrancePW</div><div class="home-copy">
                 <p>
                     TrancePW is a fan-made, private server designed to recreate the classic Perfect World experience from the early 2010s, inspired by the gameplay, pacing, and systems many players remember from the early days.
                 </p>
