@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>TrancePW</title><style>html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#10121a}
 #art{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;color:white;text-decoration:none}
-.frame{position:absolute;top:0;bottom:0;left:0;right:0;background-position:center;background-size:cover;background-repeat:no-repeat;visibility:hidden}
-.show,.previous{visibility:visible}
+.frame{position:absolute;top:0;bottom:0;left:0;right:0;background-position:center;background-color:#10131e;background-size:100% 100%;background-repeat:no-repeat;visibility:hidden}
+.show{visibility:visible}
 .show{z-index:2}.previous{z-index:1}
 .fade{animation:fade .8s ease-out}.left{animation:left .8s ease-out}.right{animation:right .8s ease-out}.up{animation:up .8s ease-out}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -52,20 +52,6 @@
         var image = new Image();
         image.onload = function () {
             frame.style.backgroundImage = 'url("' + url + '")';
-            var logo = document.createElement("img");
-            logo.alt = "";
-            logo.style.cssText =
-                "position:absolute;left:4%;bottom:6%;width:auto;height:auto;" +
-                "max-height:42%;max-width:28%;border:0;";
-            logo.onerror = function () {
-                if (logo.src === assets + "TrancePW-logo.webp") {
-                    logo.src = site + "trancepw.svg";
-                } else {
-                    logo.style.display = "none";
-                }
-            };
-            logo.src = assets + "TrancePW-logo.webp";
-            frame.appendChild(logo);
         };
         image.onerror = function () {
             if (fallback) useArtwork(frame, fallback);
@@ -74,7 +60,7 @@
     }
 
     for (var i = 0; i < frames.length; i++) {
-        frames[i].style.backgroundSize = "contain";
+        frames[i].style.backgroundSize = "100% 100%";
         if (i < urls.length) {
             useArtwork(frames[i], urls[i], i === 0 ? site + "BG-FHD.jpg" : null);
         }
