@@ -128,3 +128,21 @@
 @media (min-width:480px) and (max-width:760px) {
   .classes-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
+
+/* Shared official website navigation and status */
+.home-nav{width:min(1500px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 24px;border:1px solid #bca17b88;border-radius:40px;background:linear-gradient(180deg,#242341e8,#0c1328d9);box-shadow:0 6px 25px #0008;font-family:Georgia,serif}
+.home-nav a{text-decoration:none;color:#f9e8c7}
+.home-brand{font-size:23px;font-weight:bold;white-space:nowrap}
+.home-nav>div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.home-nav>div a{padding:5px 17px;border:1px solid #a89db255;border-radius:22px;font-size:14px}
+.home-nav a:hover{filter:brightness(1.3)}
+.home-nav .nav-download{background:linear-gradient(#5836ad,#2b1759);box-shadow:0 0 14px #9264ed88;border-color:#b89dff}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid #ceac72;border-radius:30px;background:#0b1023dd;padding:3px 19px;color:#f8e6be;font: bold 15px Georgia;box-shadow:0 0 14px #d5a75d66}
+.live i{width:9px;height:9px;background:#8cff66;border-radius:50%;box-shadow:0 0 10px #7aff49}
+.server-live[data-state="unknown"] i{background:#b8b8b8;box-shadow:none}
+.server-live[data-state="offline"] i{background:#ff6666;box-shadow:0 0 10px #ff5555}
+.server-live{margin:0 auto;font-size:13px;padding:6px 12px}
+.home-nav{margin:14px auto 0;line-height:normal}.server-live{display:flex;width:max-content;margin:12px auto 0}.home-nav a{font-weight:bold}.home-nav i{flex-shrink:0}.server-live i{flex-shrink:0}
+@media(max-width:850px){.home-nav{flex-direction:column;width:min(100%,650px);align-items:center;gap:10px;padding:12px;border-radius:16px}.home-brand{font-size:21px;text-align:center}.home-nav>div{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.home-nav>div a{min-width:0;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 5px;font-size:13px;white-space:normal}.server-live{font-size:13px;padding:6px 12px}}
+
+.site-header{width:calc(100% - 24px);max-width:1500px;margin:auto}
